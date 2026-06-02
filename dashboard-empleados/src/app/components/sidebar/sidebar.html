@@ -1,1 +1,42 @@
-<p>sidebar works!</p>
+﻿<div class="sidebar d-flex flex-column p-3">
+  <div class="text-center mb-4 pt-2">
+    <i class="bi bi-people-fill" style="font-size:2rem;color:#818cf8;"></i>
+    <h6 class="text-white fw-bold mt-2 mb-0">Gestion RRHH</h6>
+    <small style="color:#6366f1;">v1.0</small>
+  </div>
+  <hr style="border-color:#3730a3;">
+  <ul class="nav flex-column gap-1">
+    <li class="nav-item">
+      <a class="nav-link d-flex align-items-center gap-2 rounded px-3 py-2"
+         routerLink="/dashboard" routerLinkActive="active-link"
+         style="color:#c7d2fe;">
+        <i class="bi bi-speedometer2"></i> Dashboard
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link d-flex align-items-center gap-2 rounded px-3 py-2"
+         routerLink="/empleados" routerLinkActive="active-link"
+         style="color:#c7d2fe;">
+        <i class="bi bi-people"></i> Empleados
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link d-flex align-items-center gap-2 rounded px-3 py-2"
+         routerLink="/departamentos" routerLinkActive="active-link"
+         style="color:#c7d2fe;">
+        <i class="bi bi-building"></i> Departamentos
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link d-flex align-items-center gap-2 rounded px-3 py-2"
+         routerLink="/reportes" routerLinkActive="active-link"
+         style="color:#c7d2fe;">
+        <i class="bi bi-bar-chart"></i> Reportes
+      </a>
+    </li>
+  </ul>
+  <div class="mt-auto">
+    <hr style="border-color:#3730a3;">
+    <small style="color:#6366f1;" class="px-3">2025 RRHH App</small>
+  </div>
+</div>

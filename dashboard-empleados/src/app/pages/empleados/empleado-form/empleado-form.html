@@ -1,1 +1,66 @@
-<p>empleado-form works!</p>
+﻿<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h4 class="fw-bold mb-0">{{ esEdicion ? "Editar Empleado" : "Nuevo Empleado" }}</h4>
+      <small class="text-muted">Complete todos los campos</small>
+    </div>
+    <a routerLink="/empleados" class="btn btn-outline-secondary">
+      <i class="bi bi-arrow-left me-1"></i> Volver
+    </a>
+  </div>
+  <div class="card shadow-sm p-4" style="max-width:700px;">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Nombre</label>
+        <input type="text" class="form-control" [(ngModel)]="empleado.nombre" placeholder="Carlos">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Apellido</label>
+        <input type="text" class="form-control" [(ngModel)]="empleado.apellido" placeholder="Garcia">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Email</label>
+        <input type="email" class="form-control" [(ngModel)]="empleado.email" placeholder="correo@empresa.com">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Telefono</label>
+        <input type="text" class="form-control" [(ngModel)]="empleado.telefono" placeholder="3001234567">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Cargo</label>
+        <input type="text" class="form-control" [(ngModel)]="empleado.cargo" placeholder="Desarrollador">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Departamento</label>
+        <select class="form-select" [(ngModel)]="empleado.departamentoId">
+          <option value="0">Seleccione...</option>
+          @for (dep of departamentos(); track dep.id) {
+            <option [value]="dep.id">{{ dep.nombre }}</option>
+          }
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Salario</label>
+        <input type="number" class="form-control" [(ngModel)]="empleado.salario" placeholder="3000000">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Fecha Ingreso</label>
+        <input type="date" class="form-control" [(ngModel)]="empleado.fechaIngreso">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Estado</label>
+        <select class="form-select" [(ngModel)]="empleado.estado">
+          <option value="activo">Activo</option>
+          <option value="inactivo">Inactivo</option>
+          <option value="vacaciones">Vacaciones</option>
+        </select>
+      </div>
+    </div>
+    <div class="d-flex gap-2 mt-4">
+      <button class="btn btn-primary px-4" (click)="guardar()">
+        <i class="bi bi-check-lg me-1"></i> {{ esEdicion ? "Actualizar" : "Guardar" }}
+      </button>
+      <a routerLink="/empleados" class="btn btn-outline-secondary px-4">Cancelar</a>
+    </div>
+  </div>
+</div>

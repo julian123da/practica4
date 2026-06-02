@@ -1,1 +1,56 @@
-<p>reportes works!</p>
+﻿<div class="container-fluid py-4">
+  <div class="mb-4">
+    <h4 class="fw-bold mb-0">Reportes</h4>
+    <small class="text-muted">Estadisticas del personal</small>
+  </div>
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-md-4">
+      <div class="card stat-card p-3 text-center">
+        <h2 class="fw-bold text-primary">{{ stats().total }}</h2>
+        <p class="text-muted mb-0">Total Empleados</p>
+      </div>
+    </div>
+    <div class="col-12 col-md-4">
+      <div class="card stat-card p-3 text-center">
+        <h2 class="fw-bold text-success">{{ stats().activos }}</h2>
+        <p class="text-muted mb-0">Activos</p>
+      </div>
+    </div>
+    <div class="col-12 col-md-4">
+      <div class="card stat-card p-3 text-center">
+        <h2 class="fw-bold text-warning">{{ stats().vacaciones }}</h2>
+        <p class="text-muted mb-0">En Vacaciones</p>
+      </div>
+    </div>
+  </div>
+  <div class="row g-3">
+    <div class="col-12 col-md-6">
+      <div class="card shadow-sm p-4">
+        <h6 class="fw-bold mb-3"><i class="bi bi-cash-stack me-2"></i>Salarios</h6>
+        <div class="d-flex justify-content-between py-2 border-bottom">
+          <span class="text-muted">Promedio</span>
+          <span class="fw-semibold">${{ stats().salarioPromedio | number }}</span>
+        </div>
+        <div class="d-flex justify-content-between py-2 border-bottom">
+          <span class="text-muted">Maximo</span>
+          <span class="fw-semibold text-success">${{ stats().salarioMax | number }}</span>
+        </div>
+        <div class="d-flex justify-content-between py-2">
+          <span class="text-muted">Minimo</span>
+          <span class="fw-semibold text-danger">${{ stats().salarioMin | number }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6">
+      <div class="card shadow-sm p-4">
+        <h6 class="fw-bold mb-3"><i class="bi bi-building me-2"></i>Por Departamento</h6>
+        @for (dep of stats().porDepartamento; track dep.nombre) {
+          <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+            <span>{{ dep.nombre }}</span>
+            <span class="badge bg-primary">{{ dep.cantidad }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
