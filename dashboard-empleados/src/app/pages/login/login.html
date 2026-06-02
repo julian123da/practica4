@@ -1,0 +1,32 @@
+<div class="min-vh-100 d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #1e1b4b, #4f46e5);">
+  <div class="card shadow-lg p-4" style="width: 100%; max-width: 400px; border-radius: 16px;">
+    <div class="text-center mb-4">
+      <i class="bi bi-people-fill" style="font-size: 3rem; color: #4f46e5;"></i>
+      <h3 class="fw-bold mt-2">Dashboard Empleados</h3>
+      <p class="text-muted">Inicia sesión para continuar</p>
+    </div>
+    @if (error()) {
+      <div class="alert alert-danger py-2">{{ error() }}</div>
+    }
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Usuario</label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-person"></i></span>
+        <input type="text" class="form-control" placeholder="admin" [(ngModel)]="username">
+      </div>
+    </div>
+    <div class="mb-4">
+      <label class="form-label fw-semibold">Contraseña</label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+        <input type="password" class="form-control" placeholder="1234" [(ngModel)]="password">
+      </div>
+    </div>
+    <button class="btn btn-primary w-100 py-2 fw-semibold" (click)="onLogin()">
+      <i class="bi bi-box-arrow-in-right me-2"></i>Ingresar
+    </button>
+    <p class="text-center text-muted mt-3 small">
+      Usuario: <strong>admin</strong> | Contraseña: <strong>1234</strong>
+    </p>
+  </div>
+</div>
